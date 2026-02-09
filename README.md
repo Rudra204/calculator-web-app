@@ -1,6 +1,8 @@
 # Calculator Web App
 
-A beautiful, modern calculator built with vanilla JavaScript, HTML, and CSS.
+A beautiful, modern calculator with two versions:
+1. **Static Version** - Vanilla JavaScript (index.html)
+2. **Flask Version** - Python Flask backend with API (app.py)
 
 ## Features
 
@@ -33,33 +35,68 @@ A beautiful, modern calculator built with vanilla JavaScript, HTML, and CSS.
 
 ## Installation
 
-No installation required! Simply open `index.html` in your web browser.
+### Option 1: Static Version (No Installation Required)
+
+Simply open `index.html` in your web browser:
 
 ```bash
-# Clone the repository
-git clone <repository-url>
-
-# Open in browser
 open index.html
 ```
 
-Or serve it with a simple HTTP server:
+### Option 2: Flask Version (Python Backend)
+
+1. **Install Python dependencies:**
 
 ```bash
-# Using Python 3
-python -m http.server 8000
-
-# Using Node.js (with http-server)
-npx http-server
+pip install -r requirements.txt
 ```
 
-Then navigate to `http://localhost:8000` in your browser.
+2. **Run the Flask app:**
 
-## Files
+```bash
+python app.py
+```
 
+3. **Open in browser:**
+
+Navigate to `http://localhost:5000` in your web browser.
+
+The Flask version performs calculations on the server side and demonstrates backend integration.
+
+## Project Structure
+
+### Static Version
 - `index.html` - Main HTML structure
 - `styles.css` - CSS styling and animations
-- `script.js` - Calculator logic and functionality
+- `script.js` - Client-side calculator logic
+
+### Flask Version
+- `app.py` - Flask backend server with calculation API
+- `templates/calculator.html` - HTML template for Flask app
+- `static/css/style.css` - Enhanced CSS styling
+- `static/js/calculator.js` - JavaScript with Flask API integration
+- `requirements.txt` - Python dependencies
+
+## API Endpoints (Flask Version)
+
+### POST `/calculate`
+Performs mathematical calculations on the server.
+
+**Request Body:**
+```json
+{
+  "num1": 10,
+  "num2": 5,
+  "operation": "add"  // Options: add, subtract, multiply, divide, percentage
+}
+```
+
+**Response:**
+```json
+{
+  "result": 15
+}
+```
 
 ## Browser Support
 
